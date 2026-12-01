@@ -14,7 +14,7 @@ export const metadata = crearMetadata({
 export default function GuiasPage() {
   return (
     <Container className="py-8 sm:py-12">
-      <Breadcrumbs items={[{ etiqueta: "Guías" }]} />
+      <Breadcrumbs items={[{ etiqueta: "Guías" }]} rutaActual="/guias" />
       <SectionTitle
         as="h1"
         titulo="Guías laborales"

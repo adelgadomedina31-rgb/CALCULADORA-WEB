@@ -1,16 +1,19 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, CalendarDays, Clock, ListTree } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock, ListTree, RefreshCw } from "lucide-react";
 
+import { GuideCard } from "@/components/content/GuideCard";
 import { MarkdownContent } from "@/components/content/MarkdownContent";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Container } from "@/components/layout/Container";
 import { IconBadge } from "@/components/shared/IconBadge";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { Button } from "@/components/ui/button";
 import { obtenerCalculadora } from "@/lib/contenido/calculadoras";
-import { CATEGORIAS_GUIA, GUIAS, obtenerGuia } from "@/lib/contenido/guias";
+import { CATEGORIAS_GUIA, GUIAS, guiasRelacionadas, obtenerGuia } from "@/lib/contenido/guias";
 import { formatearFecha } from "@/lib/format";
 import { parsearMarkdown } from "@/lib/markdown";
+import { schemaArticulo } from "@/lib/schema";
 import { crearMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -25,7 +28,15 @@ export async function generateMetadata(props: PageProps<"/guias/[slug]">) {
   const { slug } = await props.params;
   const guia = obtenerGuia(slug);
   if (!guia) return {};
-  return crearMetadata({ titulo: guia.titulo, descripcion: guia.resumen, ruta: `/guias/${guia.slug}` });
+  return crearMetadata({
+    titulo: guia.titulo,
+    descripcion: guia.resumen,
+    ruta: `/guias/${guia.slug}`,
+    tipo: "article",
+    publicado: guia.fechaPublicacion,
+    modificado: guia.fechaActualizacion,
+    imagenPropia: true,
+  });
 }
 
 export default async function GuiaPage(props: PageProps<"/guias/[slug]">) {
@@ -35,6 +46,7 @@ export default async function GuiaPage(props: PageProps<"/guias/[slug]">) {
 
   const cat = CATEGORIAS_GUIA[guia.categoria];
   const indice = parsearMarkdown(guia.contenido).filter((b) => b.tipo === "h2");
+  const relacionadas = guiasRelacionadas(guia, 3);
   const calc = guia.calculadoraRelacionada ? obtenerCalculadora(guia.calculadoraRelacionada) : null;
 
   const tarjetaCalcular = calc && (
@@ -53,7 +65,11 @@ export default async function GuiaPage(props: PageProps<"/guias/[slug]">) {
 
   return (
     <Container className="py-8 sm:py-12">
-      <Breadcrumbs items={[{ etiqueta: "Guías", href: "/guias" }, { etiqueta: cat.etiqueta }]} />
+      <JsonLd datos={schemaArticulo(guia)} />
+      <Breadcrumbs
+        items={[{ etiqueta: "Guías", href: "/guias" }, { etiqueta: guia.titulo }]}
+        rutaActual={`/guias/${guia.slug}`}
+      />
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
         <article>
           <header className="mb-8 max-w-[70ch]">
@@ -65,6 +81,12 @@ export default async function GuiaPage(props: PageProps<"/guias/[slug]">) {
                 <CalendarDays className="size-4" aria-hidden="true" />
                 <time dateTime={guia.fechaPublicacion}>{formatearFecha(guia.fechaPublicacion)}</time>
               </span>
+              {guia.fechaActualizacion && guia.fechaActualizacion !== guia.fechaPublicacion && (
+                <span className="inline-flex items-center gap-1.5">
+                  <RefreshCw className="size-4" aria-hidden="true" />
+                  Actualizado el <time dateTime={guia.fechaActualizacion}>{formatearFecha(guia.fechaActualizacion)}</time>
+                </span>
+              )}
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="size-4" aria-hidden="true" />
                 {guia.minutosLectura} min de lectura
@@ -100,6 +122,21 @@ export default async function GuiaPage(props: PageProps<"/guias/[slug]">) {
           </div>
         </aside>
       </div>
+
+      {relacionadas.length > 0 && (
+        <section aria-labelledby="guias-relacionadas" className="mt-16 border-t pt-10">
+          <h2 id="guias-relacionadas" className="mb-5 text-2xl">
+            Sigue leyendo
+          </h2>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {relacionadas.map((g) => (
+              <li key={g.slug}>
+                <GuideCard guia={g} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </Container>
   );
 }

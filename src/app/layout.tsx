@@ -29,6 +29,10 @@ export const metadata: Metadata = {
   },
   description: SITIO.descripcion,
   applicationName: SITIO.nombre,
+  // Código de Google Search Console: se define en Vercel como NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION.
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
   openGraph: {
     title: `${SITIO.nombre} · Calculadoras laborales Perú 2026`,
     description: SITIO.descripcion,

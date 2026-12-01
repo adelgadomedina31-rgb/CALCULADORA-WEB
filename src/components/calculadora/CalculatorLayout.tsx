@@ -10,7 +10,9 @@ import { Badge } from "@/components/ui/badge";
 import { obtenerCalculadora } from "@/lib/contenido/calculadoras";
 import { EXPLICACIONES } from "@/lib/contenido/explicaciones";
 import { faqsDe } from "@/lib/contenido/faqs";
-import { GUIAS } from "@/lib/contenido/guias";
+import { guiasDeCalculadora } from "@/lib/contenido/guias";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { schemaCalculadora, schemaPreguntas, TEXTO_ACTUALIZADO } from "@/lib/schema";
 import { PARAMETROS } from "@/lib/parametros/parametros";
 import { CalculatorTabs } from "./CalculatorTabs";
 import { ComoSeCalcula } from "./ComoSeCalcula";
@@ -20,14 +22,17 @@ import { RelatedCalculators } from "./RelatedCalculators";
 /** Estructura común de todas las calculadoras (sección 7.3). */
 export function CalculatorLayout({ slug, children }: { slug: string; children: React.ReactNode }) {
   const calc = obtenerCalculadora(slug);
-  const guia = GUIAS.find((g) => g.calculadoraRelacionada === slug);
+  const guias = guiasDeCalculadora(slug);
+  const preguntas = faqsDe(slug);
 
   return (
     <>
+      <JsonLd datos={[schemaCalculadora(calc), schemaPreguntas(preguntas)]} />
       <div className="border-b bg-gradient-to-b from-white to-background">
         <Container className="pt-6 pb-8 sm:pt-8">
           <Breadcrumbs
             items={[{ etiqueta: "Calculadoras", href: "/calculadoras" }, { etiqueta: calc.tituloCorto }]}
+            rutaActual={`/${slug}`}
           />
           <div className="flex items-start gap-4">
             <IconBadge icono={calc.icono} color={calc.color} tamano="lg" className="hidden sm:inline-flex" />
@@ -36,6 +41,7 @@ export function CalculatorLayout({ slug, children }: { slug: string; children: R
                 <CalendarCheck aria-hidden="true" />
                 Actualizado {PARAMETROS.anio}
               </Badge>
+              <span className="sr-only">{TEXTO_ACTUALIZADO}</span>
               <h1 className="text-[1.75rem] text-slate-900 sm:text-4xl">{calc.titulo}</h1>
               <p className="mt-2 max-w-2xl text-base text-slate-600 sm:text-lg">{calc.descripcion}</p>
             </div>
@@ -49,7 +55,7 @@ export function CalculatorLayout({ slug, children }: { slug: string; children: R
           comoSeCalcula={<ComoSeCalcula explicacion={EXPLICACIONES[slug]} />}
           preguntas={
             <div className="max-w-3xl">
-              <FaqAccordion preguntas={faqsDe(slug)} />
+              <FaqAccordion preguntas={preguntas} />
             </div>
           }
         />
@@ -59,14 +65,18 @@ export function CalculatorLayout({ slug, children }: { slug: string; children: R
         <LegalNotice />
         <AdSlot />
         <RelatedCalculators slug={slug} />
-        {guia && (
+        {guias.length > 0 && (
           <section aria-labelledby="guia-relacionada">
             <h2 id="guia-relacionada" className="mb-4 text-xl">
-              Guía relacionada
+              {guias.length === 1 ? "Guía relacionada" : "Guías relacionadas"}
             </h2>
-            <div className="max-w-xl">
-              <GuideCard guia={guia} />
-            </div>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {guias.map((g) => (
+                <li key={g.slug}>
+                  <GuideCard guia={g} />
+                </li>
+              ))}
+            </ul>
           </section>
         )}
       </Container>

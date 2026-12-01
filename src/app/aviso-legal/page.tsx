@@ -10,6 +10,7 @@ export const metadata = crearMetadata({
 export default function AvisoLegalPage() {
   return (
     <LegalPage
+      ruta="/aviso-legal"
       titulo="Aviso legal"
       secciones={[
         { titulo: "Cálculos referenciales", texto: "Todos los resultados de este sitio son referenciales. No reemplazan la asesoría de un abogado o contador." },

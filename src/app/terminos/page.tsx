@@ -10,6 +10,7 @@ export const metadata = crearMetadata({
 export default function TerminosPage() {
   return (
     <LegalPage
+      ruta="/terminos"
       titulo="Términos y condiciones"
       secciones={[
         { titulo: "1. Aceptación", texto: `Al usar ${SITIO.nombre} aceptas estos términos. Si no estás de acuerdo, te pedimos no usar el sitio.` },

@@ -14,20 +14,29 @@ import { Button } from "@/components/ui/button";
 import { CALCULADORAS } from "@/lib/contenido/calculadoras";
 import { faqsDe } from "@/lib/contenido/faqs";
 import { GUIAS } from "@/lib/contenido/guias";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { schemaOrganizacion, schemaPreguntas, schemaSitio } from "@/lib/schema";
 import { crearMetadata, SITIO } from "@/lib/seo";
 
-export const metadata = {
-  ...crearMetadata({
-    titulo: `${SITIO.nombre} · Calculadoras laborales Perú 2026`,
-    descripcion: SITIO.descripcion,
-    ruta: "/",
-  }),
-  title: { absolute: `${SITIO.nombre} · Calculadoras laborales Perú 2026` },
-};
+export const metadata = crearMetadata({
+  titulo: `Calculadora de gratificación, CTS y liquidación Perú 2026 | ${SITIO.nombre}`,
+  descripcion: SITIO.descripcion,
+  ruta: "/",
+  tituloAbsoluto: true,
+  palabrasClave: [
+    "calculadora laboral Perú",
+    "calcular gratificación 2026",
+    "calcular CTS",
+    "liquidación de beneficios sociales",
+    "sueldo neto Perú",
+    "renta de quinta categoría",
+  ],
+});
 
 export default function InicioPage() {
   return (
     <>
+      <JsonLd datos={[schemaOrganizacion(), schemaSitio(), schemaPreguntas(faqsDe("general"))]} />
       <Hero />
       <ParametersStrip />
 

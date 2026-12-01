@@ -66,7 +66,7 @@ export default function ParametrosPage() {
 
   return (
     <Container className="py-8 sm:py-12">
-      <Breadcrumbs items={[{ etiqueta: "Valores vigentes" }]} />
+      <Breadcrumbs items={[{ etiqueta: "Valores vigentes" }]} rutaActual="/parametros" />
       <SectionTitle
         as="h1"
         titulo="Valores laborales vigentes"

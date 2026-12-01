@@ -13,7 +13,7 @@ export const metadata = crearMetadata({
 export default function CalendarioPage() {
   return (
     <Container className="py-8 sm:py-12">
-      <Breadcrumbs items={[{ etiqueta: "Calendario" }]} />
+      <Breadcrumbs items={[{ etiqueta: "Calendario" }]} rutaActual="/calendario" />
       <SectionTitle
         as="h1"
         titulo="Calendario laboral"

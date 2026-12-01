@@ -138,6 +138,7 @@ export interface Guia {
   resumen: string;
   categoria: "gratificacion" | "cts" | "liquidacion" | "impuestos" | "derechos";
   fechaPublicacion: string;
+  fechaActualizacion?: string;
   minutosLectura: number;
   contenido: string; // Markdown
   calculadoraRelacionada?: string;
