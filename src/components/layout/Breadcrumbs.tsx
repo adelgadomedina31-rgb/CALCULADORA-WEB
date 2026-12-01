@@ -1,14 +1,22 @@
 import Link from "next/link";
 import { ChevronRight, House } from "lucide-react";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { schemaMigas } from "@/lib/schema";
 
 export interface Miga {
   etiqueta: string;
   href?: string;
 }
 
-export function Breadcrumbs({ items }: { items: Miga[] }) {
+/** Migas de pan. Con `rutaActual` también genera los datos estructurados para Google. */
+export function Breadcrumbs({ items, rutaActual }: { items: Miga[]; rutaActual?: string }) {
   const todos: Miga[] = [{ etiqueta: "Inicio", href: "/" }, ...items];
+  const schema = rutaActual
+    ? schemaMigas(items.map((it, i) => ({ etiqueta: it.etiqueta, ruta: i === items.length - 1 ? rutaActual : (it.href ?? rutaActual) })))
+    : null;
   return (
+    <>
+    {schema && <JsonLd datos={schema} />}
     <nav aria-label="Ruta de navegación" className="mb-5 text-sm">
       <ol className="flex flex-wrap items-center gap-1.5 text-muted-foreground">
         {todos.map((item, i) => {
@@ -31,5 +39,6 @@ export function Breadcrumbs({ items }: { items: Miga[] }) {
         })}
       </ol>
     </nav>
+    </>
   );
 }

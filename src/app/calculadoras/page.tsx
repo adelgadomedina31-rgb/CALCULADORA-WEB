@@ -2,18 +2,22 @@ import { CalculatorFilter } from "@/components/calculadora/CalculatorFilter";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Container } from "@/components/layout/Container";
 import { SectionTitle } from "@/components/shared/SectionTitle";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { CALCULADORAS_DISPONIBLES } from "@/lib/contenido/calculadoras";
+import { schemaListaCalculadoras } from "@/lib/schema";
 import { crearMetadata } from "@/lib/seo";
 
 export const metadata = crearMetadata({
-  titulo: "Todas las calculadoras laborales",
-  descripcion: "Calculadoras gratuitas de gratificación, CTS, liquidación, sueldo neto y renta de 5ta categoría para Perú.",
+  titulo: "Calculadoras laborales gratis 2026 para Perú",
+  descripcion: "Todas las calculadoras laborales gratis para Perú: gratificación, CTS, liquidación de beneficios sociales, sueldo neto con AFP u ONP y renta de 5ta categoría.",
   ruta: "/calculadoras",
 });
 
 export default function CalculadorasPage() {
   return (
     <Container className="py-8 sm:py-12">
-      <Breadcrumbs items={[{ etiqueta: "Calculadoras" }]} />
+      <JsonLd datos={schemaListaCalculadoras(CALCULADORAS_DISPONIBLES)} />
+      <Breadcrumbs items={[{ etiqueta: "Calculadoras" }]} rutaActual="/calculadoras" />
       <SectionTitle
         as="h1"
         titulo="Calculadoras laborales"

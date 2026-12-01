@@ -10,6 +10,7 @@ export const metadata = crearMetadata({
 export default function PrivacidadPage() {
   return (
     <LegalPage
+      ruta="/privacidad"
       titulo="Política de privacidad"
       secciones={[
         { titulo: "1. Datos de las calculadoras", texto: "Los datos que ingresas en las calculadoras se procesan en tu navegador y no se envían a nuestros servidores. Se guardan en tu dispositivo para que no los pierdas al recargar." },

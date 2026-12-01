@@ -17,7 +17,7 @@ export default function ContactoPage() {
   const mensaje = encodeURIComponent(`Hola ${SITIO.nombre}, tengo una consulta:`);
   return (
     <Container className="py-8 sm:py-12">
-      <Breadcrumbs items={[{ etiqueta: "Contacto" }]} />
+      <Breadcrumbs items={[{ etiqueta: "Contacto" }]} rutaActual="/contacto" />
       <SectionTitle as="h1" titulo="Contáctanos" subtitulo="¿Tienes dudas o sugerencias? Nos encantará leerte." />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-8">
         <ContactoForm />
