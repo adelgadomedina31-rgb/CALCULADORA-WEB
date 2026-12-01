@@ -8,9 +8,11 @@ import { PARAMETROS } from "@/lib/parametros/parametros";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
+    // z-10: la lista del buscador debe quedar por encima de "Valores vigentes".
+    // El recorte (overflow-hidden) va solo en el fondo decorativo, para no cortar la lista.
+    <section className="relative z-10">
       {/* Fondo con degradado suave y formas decorativas */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-emerald-50 via-white to-background" />
         <div className="absolute -top-32 -right-24 size-[28rem] rounded-full bg-emerald-200/40 blur-3xl" />
         <div className="absolute top-40 -left-32 size-80 rounded-full bg-amber-100/60 blur-3xl" />
